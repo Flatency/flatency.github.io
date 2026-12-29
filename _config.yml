@@ -23,7 +23,14 @@ description: >- # used by seo meta and the atom feed
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
-url: "https://flatency.github.io"
+url: "https://stagefinal.com"
+author: "Chtholly Amadeus Flantern"
+
+# Chirpy keeps /feed.xml for summaries. jekyll-feed renders full text.
+feed:
+  path: /feed/full.xml
+  posts_limit: 50
+  categories: [NTE2000, 月轨以降, 生活杂谈, 科幻点子, 核热速递, 数学超特急]
 
 github:
   username: Flatency # change to your GitHub username

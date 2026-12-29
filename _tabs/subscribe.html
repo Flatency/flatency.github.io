@@ -1,0 +1,41 @@
+---
+title: 订阅中心
+icon: fas fa-rss
+order: 6
+---
+<p>用 RSS 阅读器订阅本站。复制地址，粘贴到阅读器的「添加订阅」里即可。所有订阅源均使用 Atom 格式。</p>
+<h2>全站更新</h2>
+<p>最近 {{ site.feed.posts_limit }} 篇文章。选摘要可以先看简介，选全文可以直接在阅读器里读。</p>
+{% include subscribe-row.html label="全站摘要" path="/feed.xml" %}
+{% include subscribe-row.html label="全站全文" path=site.feed.path %}
+
+<h2>小说追更</h2>
+<p>只收录正文，跳过目录、设定和杂谈。补读时可在阅读器中选择「最早优先」。</p>
+{% include subscribe-row.html label="NTE2000 正文" path="/feed/nte2000-novel.xml" %}
+{% include subscribe-row.html label="月轨以降正文" path="/feed/blo-novel.xml" %}
+
+<h2>分类订阅</h2>
+<p>按分类订阅全文。系列更新也包括中心页、目录和设定。</p>
+{% for category in site.feed.categories %}
+  {% assign path = category | prepend: '/feed/' | append: '.xml' %}
+  {% include subscribe-row.html label=category path=path %}
+{% endfor %}
+<script>
+  document.querySelectorAll('.feed-copy').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const link = button.previousElementSibling;
+      try {
+        await navigator.clipboard.writeText(link.textContent.trim());
+        button.textContent = '已复制';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(link);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+        button.textContent = '请手动复制';
+      }
+      setTimeout(() => button.textContent = '复制地址', 2500);
+    });
+  });
+</script>

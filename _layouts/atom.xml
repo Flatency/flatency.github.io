@@ -1,0 +1,33 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ site.lang }}">
+  <title>{{ site.title | xml_escape }} · {{ page.title }}</title>
+  <id>{% if page.series %}{{ page.url | absolute_url }}{% else %}https://flatency.github.io/{% endif %}</id>
+  <link rel="self" type="application/atom+xml" href="{{ page.url | absolute_url }}"/>
+  <link rel="alternate" href="{{ '/' | absolute_url }}"/>
+  <author><name>{{ site.social.name | xml_escape }}</name></author>
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  {% if page.series %}
+    {% assign items = site.categories[page.series] | where_exp: "post", "post.tags contains '科幻小说'" %}
+  {% else %}
+    {% assign items = site.posts %}
+  {% endif %}
+  {% for post in items limit: site.feed.posts_limit %}
+    {% if page.series and post.tags contains '中心页' %}{% continue %}{% endif %}
+    <entry>
+      <title>{{ post.title | xml_escape }}</title>
+      <link href="{{ post.url | absolute_url | xml_escape }}"/>
+      {% comment %}Preserve existing Atom identifiers when changing the public domain.{% endcomment %}
+      <id>{% if page.series %}{{ post.url | absolute_url }}{% else %}https://flatency.github.io{{ post.url }}{% endif %}</id>
+      <published>{{ post.date | date_to_xmlschema }}</published>
+      <updated>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</updated>
+      {% for category in post.categories %}<category term="{{ category | xml_escape }}"/>{% endfor %}
+      <summary>{% include post-description.html max_length=400 %}</summary>
+      {% if page.series %}
+      <content type="html" xml:base="{{ post.url | absolute_url }}">{{ post.content | xml_escape }}</content>
+      {% endif %}
+    </entry>
+  {% endfor %}
+</feed>
